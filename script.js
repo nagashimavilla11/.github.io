@@ -45,6 +45,10 @@ add('使い慣れた予約サイトからもすぐにご予約いただけます
 add('フォーム入力なし・使い慣れたサイトですぐ予約','Prefer instant booking? Reserve on your favorite platform','폼 입력 없이 익숙한 사이트에서 바로 예약하세요','免填表單，透過熟悉的網站立即預訂');
 add('即時予約・クレジット対応 ↗','Instant booking & card payment ↗','즉시 예약·카드 결제 가능 ↗','即時預訂・支援信用卡 ↗');
 add('即時予約・ポイント利用可 ↗','Instant booking & rewards ↗','즉시 예약·포인트 사용 가능 ↗','即時預訂・可使用點數 ↗');
+add('公式サイト限定・最安値','Best Rate Guaranteed — Official Site','공식 사이트 한정 최저가','官方網站限定最優惠價');
+add('【12/1〜2/28 平日限定】5名まで 1泊 25,000円','Winter Weekdays (Dec 1–Feb 28): ¥25,000 / night (up to 5 guests)','[12/1~2/28 평일 한정] 5명까지 1박 25,000엔','【12/1～2/28 平日限定】5人內 每晚 25,000日圓');
+add('（通常 30,000円・税込）','(Regular ¥30,000, tax incl.)','(정상가 30,000엔·세금 포함)','（原價 30,000日圓・含稅）');
+add('予約サイト手数料がかからないため、公式サイトからのご予約がいちばんお得です。','No OTA booking fees — reserving directly on our official site always gives you the lowest price.','예약 사이트 수수료가 없어 공식 사이트 예약이 가장 합리적입니다.','免收訂房平台手續費，透過官方網站直接預訂最划算。');
 add('ヒーロー写真の操作','Slideshow controls','슬라이드 사진 조작','輪播圖片控制');
 add('食卓の写真','Dining photo','식탁 사진','餐桌照片');
 add('リビングの写真','Living room photo','거실 사진','客廳照片');
