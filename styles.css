@@ -252,13 +252,14 @@ html:not([lang=ja]) .guide table{overflow-wrap:anywhere}
  .bestrate-sub{font-size:12px}
 }
 
-/* 2026-12-02 Trust strip above booking form */
-.booking-trust-strip{max-width:900px;margin:0 auto 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.booking-trust-strip>div{padding:12px 10px;background:#2b2824;border:1px solid #82735e66;text-align:center}
-.booking-trust-strip strong{display:block;font-size:13px;font-weight:500;color:#ead1ab;letter-spacing:.04em}
-.booking-trust-strip small{display:block;margin-top:4px;font-size:11px;color:#cfc5b6}
+/* 2026-12-02 1-line winter rate bar below hero */
+.winter-quick-bar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 16px;padding:13px 6vw;background:#22201d;border-top:1px solid #d8b58245;border-bottom:1px solid #625b52;color:#f3eadc;font-size:13px;line-height:1.5;letter-spacing:.04em;transition:background .2s}
+.winter-quick-bar:hover{background:#2d2923}
+.winter-quick-badge{display:inline-block;padding:2px 9px;background:#d8b582;color:#1b1916;font-size:11px;font-weight:600;letter-spacing:.08em}
+.winter-quick-text{color:#f5eee2;font-weight:500}
+.winter-quick-cta{color:#ead1ab;font-size:12px;border-bottom:1px solid #ead1ab88;padding-bottom:1px;white-space:nowrap}
 @media(max-width:600px){
- .booking-trust-strip{grid-template-columns:1fr;gap:8px;margin-bottom:18px}
- .booking-trust-strip>div{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;text-align:left}
- .booking-trust-strip small{margin-top:0}
+ .winter-quick-bar{padding:11px 5vw;gap:6px 10px;font-size:12px;text-align:center}
+ .winter-quick-badge{font-size:10px;padding:2px 7px}
+ .winter-quick-cta{font-size:11px}
 }
