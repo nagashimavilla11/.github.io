@@ -251,3 +251,14 @@ html:not([lang=ja]) .guide table{overflow-wrap:anywhere}
  .bestrate-main small{display:block;margin-left:0;margin-top:2px;font-size:11px}
  .bestrate-sub{font-size:12px}
 }
+
+/* 2026-12-02 Trust strip above booking form */
+.booking-trust-strip{max-width:900px;margin:0 auto 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.booking-trust-strip>div{padding:12px 10px;background:#2b2824;border:1px solid #82735e66;text-align:center}
+.booking-trust-strip strong{display:block;font-size:13px;font-weight:500;color:#ead1ab;letter-spacing:.04em}
+.booking-trust-strip small{display:block;margin-top:4px;font-size:11px;color:#cfc5b6}
+@media(max-width:600px){
+ .booking-trust-strip{grid-template-columns:1fr;gap:8px;margin-bottom:18px}
+ .booking-trust-strip>div{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;text-align:left}
+ .booking-trust-strip small{margin-top:0}
+}
