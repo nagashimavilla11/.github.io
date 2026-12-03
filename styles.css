@@ -245,11 +245,24 @@ html:not([lang=ja]) .guide table{overflow-wrap:anywhere}
 .bestrate-main strong{font-weight:600;color:#f5e2c2}
 .bestrate-main small{display:inline-block;margin-left:6px;font-size:12px;color:#d6cbb8;font-weight:400}
 .bestrate-sub{margin:0;font-size:13px;line-height:1.8;color:#d6cbb8}
+.bestrate-proof{margin:10px 0 0;padding-top:10px;border-top:1px solid #d8b58240;font-size:12px;color:#ead1ab;letter-spacing:.03em}
+.weekday-reasons{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto 24px;padding:0}
+.weekday-reasons li{padding:14px 16px;background:#2b2824;border:1px solid #625b52;text-align:left}
+.weekday-reasons .reason-tag{display:inline-block;font-size:10px;letter-spacing:.12em;color:#d8b582;margin-bottom:4px}
+.weekday-reasons strong{display:block;font-size:14px;font-weight:600;color:#f5eee2;margin-bottom:4px}
+.weekday-reasons small{display:block;font-size:12px;line-height:1.65;color:#cfc5b6}
+@media(max-width:700px){
+ .weekday-reasons{grid-template-columns:1fr;gap:8px;margin-bottom:18px}
+ .weekday-reasons li{padding:11px 13px}
+ .weekday-reasons strong{font-size:13px}
+ .weekday-reasons small{font-size:11px}
+}
 @media(max-width:480px){
- .direct-bestrate-banner{padding:15px 14px;margin-bottom:20px}
+ .direct-bestrate-banner{padding:15px 14px;margin-bottom:16px}
  .bestrate-main{font-size:15px}
  .bestrate-main small{display:block;margin-left:0;margin-top:2px;font-size:11px}
  .bestrate-sub{font-size:12px}
+ .bestrate-proof{font-size:11px}
 }
 
 /* 2026-12-02 1-line winter rate bar below hero */

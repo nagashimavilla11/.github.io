@@ -48,7 +48,16 @@ add('即時予約・ポイント利用可 ↗','Instant booking & rewards ↗','
 add('公式サイト限定・最安値','Best Rate Guaranteed — Official Site','공식 사이트 한정 최저가','官方網站限定最優惠價');
 add('【12/1〜2/28 平日限定】5名まで 1泊 25,000円','Winter Weekdays (Dec 1–Feb 28): ¥25,000 / night (up to 5 guests)','[12/1~2/28 평일 한정] 5명까지 1박 25,000엔','【12/1～2/28 平日限定】5人內 每晚 25,000日圓');
 add('（通常 30,000円・税込）','(Regular ¥30,000, tax incl.)','(정상가 30,000엔·세금 포함)','（原價 30,000日圓・含稅）');
+add('（通常 30,000円・税込／清掃料3,000円別途）','(Regular ¥30,000, tax incl. + ¥3,000 cleaning fee)','(정상가 30,000엔·세금 포함 / 청소비 3,000엔 별도)','（原價 30,000日圓・含稅／另收清潔費3,000日圓）');
 add('予約サイト手数料がかからないため、公式サイトからのご予約がいちばんお得です。','No OTA booking fees — reserving directly on our official site always gives you the lowest price.','예약 사이트 수수료가 없어 공식 사이트 예약이 가장 합리적입니다.','免收訂房平台手續費，透過官方網站直接預訂最划算。');
+add('Airbnb等の予約サイト手数料（約15%）がかからないため、公式サイトからのご予約がいちばんお得です。','Save ~15% in OTA booking fees — reserving directly on our official site is always the best rate.','Airbnb 등 예약 사이트 수수료(약 15%)가 없어 공식 사이트 예약이 가장 저렴합니다.','免收 Airbnb 等平台約 15% 手續費，透過官方網站直接預訂最划算。');
+add('★4.86 高評価（Airbnbゲストチョイス選出・清潔さ4.9）｜旅館業正式許可（桑2694-0004）','Rated ★4.86 (Airbnb Guest Favorite · Cleanliness 4.9) | Licensed Villa (Permit 桑2694-0004)','★4.86 높은 평점 (Airbnb 게스트 선호·청결도 4.9)｜정식 숙박업 허가 (桑2694-0004)','★4.86 高評價（Airbnb 旅客最愛・清潔度 4.9）｜合法旅館業許可（桑2694-0004）');
+add('未就学児ファミリーに','For families with young kids','미취학 아동 가족에게','適合親子家庭');
+add('平日のアンパンマン＆なばなの里は空いていて快適。車で5分ですぐ帰れます。','Quiet weekdays at Anpanman Museum & Nabana no Sato, just 5 min by car from the villa.','평일 호빵맨 뮤지엄과 나바나노사토는 한적하고 쾌적합니다. 차로 5분 거리.','平日造訪麵包超人博物館與名花之里更悠閒舒適，開車5分鐘即返別墅。');
+add('卒業旅行・春旅グループに','For group & graduation trips','졸업여행·봄맞이 그룹 여행에','適合畢業旅行與好友出遊');
+add('最大11名・約22畳LDK。人数で割れば1人あたり3,000〜5,000円台でお得。','Up to 11 guests in a spacious 36 m² LDK — around ¥3,000–5,000 per person.','최대 11명·약 36㎡ 넓은 거실. 인원으로 나누면 1인당 3,000~5,000엔대로 합리적입니다.','最多可住11人・約36㎡寬敞客廳，平分下來每人約3,000～5,000日圓起。');
+add('1〜2月の平日まだ空室あり','Jan–Feb weekdays available','1~2월 평일 예약 가능','1～2月平日尚有空房');
+add('まずは下のカレンダーで空き日をタップ。1泊からすぐ料金を確認できます。','Tap any open date below to check instant pricing starting from 1 night.','아래 달력에서 빈 날짜를 누르면 1박부터 바로 요금을 확인할 수 있습니다.','點擊下方月曆空房日期，即可立即查看1晚起的住宿總價。');
 add('冬平日限定','Winter Weekdays','겨울 평일 한정','冬季平日限定');
 add('12/1〜2/28 5名まで 1泊 25,000円（1人あたり5,000円〜）','Dec 1–Feb 28: ¥25,000 / night up to 5 guests (from ¥5,000 / person)','12/1~2/28 5명까지 1박 25,000엔 (1인당 5,000엔~)','12/1～2/28 5人內 每晚 25,000日圓（每人 5,000日圓起）');
 add('空室・料金を確認 →','Check availability & rates →','빈 객실·요금 확인 →','查看空房與房價 →');
