@@ -50,8 +50,8 @@ add('【12/1〜2/28 平日限定】5名まで 1泊 25,000円','Winter Weekdays (
 add('（通常 30,000円・税込）','(Regular ¥30,000, tax incl.)','(정상가 30,000엔·세금 포함)','（原價 30,000日圓・含稅）');
 add('（通常 30,000円・税込／清掃料3,000円別途）','(Regular ¥30,000, tax incl. + ¥3,000 cleaning fee)','(정상가 30,000엔·세금 포함 / 청소비 3,000엔 별도)','（原價 30,000日圓・含稅／另收清潔費3,000日圓）');
 add('予約サイト手数料がかからないため、公式サイトからのご予約がいちばんお得です。','No OTA booking fees — reserving directly on our official site always gives you the lowest price.','예약 사이트 수수료가 없어 공식 사이트 예약이 가장 합리적입니다.','免收訂房平台手續費，透過官方網站直接預訂最划算。');
-add('Airbnb等の予約サイト手数料（約15%）がかからないため、公式サイトからのご予約がいちばんお得です。','Save ~15% in OTA booking fees — reserving directly on our official site is always the best rate.','Airbnb 등 예약 사이트 수수료(약 15%)가 없어 공식 사이트 예약이 가장 저렴합니다.','免收 Airbnb 等平台約 15% 手續費，透過官方網站直接預訂最划算。');
-add('★4.86 高評価（Airbnbゲストチョイス選出・清潔さ4.9）｜旅館業正式許可（桑2694-0004）','Rated ★4.86 (Airbnb Guest Favorite · Cleanliness 4.9) | Licensed Villa (Permit 桑2694-0004)','★4.86 높은 평점 (Airbnb 게스트 선호·청결도 4.9)｜정식 숙박업 허가 (桑2694-0004)','★4.86 高評價（Airbnb 旅客最愛・清潔度 4.9）｜合法旅館業許可（桑2694-0004）');
+add('公式サイトからのご予約がいちばんお得です。','Reserving directly on our official site gives you our best rate.','공식 사이트에서 예약하시는 것이 가장 합리적입니다.','透過官方網站直接預訂最划算。');
+add('Airbnbゲストチョイス選出','Airbnb Guest Favorite','Airbnb 게스트 선호 숙소 선정','獲選 Airbnb 旅客最愛房源');
 add('未就学児ファミリーに','For families with young kids','미취학 아동 가족에게','適合親子家庭');
 add('平日のアンパンマン＆なばなの里は空いていて快適。車で5分ですぐ帰れます。','Quiet weekdays at Anpanman Museum & Nabana no Sato, just 5 min by car from the villa.','평일 호빵맨 뮤지엄과 나바나노사토는 한적하고 쾌적합니다. 차로 5분 거리.','平日造訪麵包超人博物館與名花之里更悠閒舒適，開車5分鐘即返別墅。');
 add('卒業旅行・春旅グループに','For group & graduation trips','졸업여행·봄맞이 그룹 여행에','適合畢業旅行與好友出遊');
