@@ -438,12 +438,12 @@ matchMedia('(min-width:801px)').addEventListener('change',event=>{if(event.match
  }
  function scan(root){
    if(root.nodeType===Node.TEXT_NODE){
-     if(!root.parentElement?.closest('script,style,select,iframe'))convert(root,'text',root.data,value=>root.data=value);
+     if(!root.parentElement?.closest('script,style,select,iframe,#nv11-native-booking'))convert(root,'text',root.data,value=>root.data=value);
      return;
    }
    if(root.nodeType!==Node.ELEMENT_NODE && root!==document)return;
    if(root.nodeType===Node.ELEMENT_NODE){
-     if(root.matches('script,style,select,iframe'))return;
+     if(root.matches('script,style,select,iframe,#nv11-native-booking'))return;
      for(const attr of ['alt','title','aria-label','data-caption','content']){
        if(root.hasAttribute(attr))convert(root,attr,root.getAttribute(attr),value=>root.setAttribute(attr,value));
      }
