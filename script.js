@@ -56,7 +56,7 @@ add('未就学児ファミリーに','For families with young kids','미취학 �
 add('平日のアンパンマン＆なばなの里は空いていて快適。車で5分ですぐ帰れます。','Quiet weekdays at Anpanman Museum & Nabana no Sato, just 5 min by car from the villa.','평일 호빵맨 뮤지엄과 나바나노사토는 한적하고 쾌적합니다. 차로 5분 거리.','平日造訪麵包超人博物館與名花之里更悠閒舒適，開車5分鐘即返別墅。');
 add('卒業旅行・春旅グループに','For group & graduation trips','졸업여행·봄맞이 그룹 여행에','適合畢業旅行與好友出遊');
 add('最大11名・約22畳LDK。人数で割れば1人あたり3,000〜5,000円台でお得。','Up to 11 guests in a spacious 36 m² LDK — around ¥3,000–5,000 per person.','최대 11명·약 36㎡ 넓은 거실. 인원으로 나누면 1인당 3,000~5,000엔대로 합리적입니다.','最多可住11人・約36㎡寬敞客廳，平分下來每人約3,000～5,000日圓起。');
-add('1〜2月の平日まだ空室あり','Jan–Feb weekdays available','1~2월 평일 예약 가능','1～2月平日尚有空房');
+add('12月から2月の平日まだ空室あり','Dec–Feb weekdays available','12~2월 평일 예약 가능','12～2月平日尚有空房');
 add('まずは下のカレンダーで空き日をタップ。1泊からすぐ料金を確認できます。','Tap any open date below to check instant pricing starting from 1 night.','아래 달력에서 빈 날짜를 누르면 1박부터 바로 요금을 확인할 수 있습니다.','點擊下方月曆空房日期，即可立即查看1晚起的住宿總價。');
 add('冬平日限定','Winter Weekdays','겨울 평일 한정','冬季平日限定');
 add('12/1〜2/28 5名まで 1泊 25,000円（1人あたり5,000円〜）','Dec 1–Feb 28: ¥25,000 / night up to 5 guests (from ¥5,000 / person)','12/1~2/28 5명까지 1박 25,000엔 (1인당 5,000엔~)','12/1～2/28 5人內 每晚 25,000日圓（每人 5,000日圓起）');
