@@ -35,6 +35,7 @@
       week:['日','月','火','水','木','金','土'],
       unavailable:'この日はご予約いただけません。空室日（緑色）をお選びください。',
       pickDate:'カレンダーから宿泊したい日をクリックしてください。',
+      preselected:'いちばんお得な直近の空室日の料金を表示しています。別の日はカレンダーをタップしてください。',
       title:m=>m.slice(0,4)+'年 '+Number(m.slice(5,7))+'月',
       oneNight:(ci,co)=>'1泊（'+ci.slice(5).replace('-','/')+'〜'+co.slice(5).replace('-','/')+'）の料金を表示中。連泊の場合はチェックアウト日をクリックしてください。',
       perPerson:(pp,g,n)=>'1人あたり <strong>'+yen(pp)+'</strong>（税込・'+g+'名／'+n+'泊）'
@@ -60,6 +61,7 @@
       week:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
       unavailable:'This date is not available. Please pick a green available date.',
       pickDate:'Please select a check-in date on the calendar.',
+      preselected:'Showing the best-value upcoming available date. Tap another date on the calendar to change it.',
       title:m=>new Date(Number(m.slice(0,4)),Number(m.slice(5,7))-1,1).toLocaleDateString('en-US',{year:'numeric',month:'long'}),
       oneNight:(ci,co)=>'Showing 1-night rate ('+ci+' to '+co+'). Click a later date for multi-night stays.',
       perPerson:(pp,g,n)=>'<strong>'+yen(pp)+'</strong> / person ('+g+' guests, '+n+' night'+(n>1?'s':'')+')'
@@ -93,7 +95,7 @@
 
     let lang=getLang(),initial=init,lastQuote=null,quoteSeq=0,startTracked=false;
     let calMonth=firstMonth.month,calMin=firstMonth.minMonth,calMax=firstMonth.maxMonth;
-    let monthCache={[firstMonth.month]:firstMonth},dayMap={},selIn=null,selOut=null,isAutoOut=false;
+    let monthCache={[firstMonth.month]:firstMonth},dayMap={},selIn=null,selOut=null,isAutoOut=false,wasPreselected=false;
     firstMonth.days.forEach(d=>{dayMap[d.date]=d});
 
     host.innerHTML=`
@@ -181,6 +183,8 @@
     }
     syncChildren();
 
+    // Auto-preselected quotes use a separate event so direct_booking_quote keeps meaning "user-initiated quote"
+    const trackQuote=(trigger,params)=>track(trigger==='preselect'?'direct_booking_autoquote':'direct_booking_quote',params);
     const setMsg=(txt,info)=>{const m=$('#nvb-msg');m.textContent=txt||'';m.classList.toggle('info',Boolean(info))};
     const nightsFree=(from,to)=>{for(let d=from;d<to;d=nextDay(d)){const info=dayMap[d];if(info&&info.status!=='available')return false}return true};
 
@@ -231,7 +235,7 @@
       for(let i=0;i<toDate(data.days[0].date).getDay();i++){const b=document.createElement('div');b.className='nv-cal-day blank';grid.appendChild(b)}
       data.days.forEach(day=>{
         const cls=['nv-cal-day','is-'+day.status];
-        if(selIn&&isAutoOut&&day.date>selIn&&nightsFree(selIn,day.date))cls.push('can-checkout');
+        if(selIn&&isAutoOut&&!wasPreselected&&day.date>selIn&&nightsFree(selIn,day.date))cls.push('can-checkout');
         if(day.date===selIn||day.date===selOut)cls.push('is-edge');
         else if(selIn&&selOut&&day.date>selIn&&day.date<selOut)cls.push('in-range');
         const cell=document.createElement('div');cell.className=cls.join(' ');cell.dataset.date=day.date;
@@ -274,6 +278,7 @@
         const btn=document.createElement('button');btn.type='button';btn.className='nv-suggest-chip';
         btn.textContent=item.date.slice(5).replace('-','/')+'('+item.weekday+') '+yen(item.price);
         btn.addEventListener('click',()=>{
+          track('direct_booking_date_select',{select_type:'suggest'});
           selIn=item.date;selOut=nextDay(item.date);isAutoOut=true;
           applySelection();
           if(item.date.slice(0,7)!==calMonth)loadMonth(item.date.slice(0,7));else renderMonth();
@@ -284,7 +289,7 @@
       box.hidden=false;
     }
 
-    async function runQuote(auto){
+    async function runQuote(auto,trigger){
       const t=TEXT[lang];
       const ci=$('#nvb-in').value,co=$('#nvb-out').value;
       if(!ci){if(!auto)setMsg(t.pickDate,false);return}
@@ -298,16 +303,16 @@
         const res=await apiGet({action:'quote',checkIn:ci,checkOut:finalOut,adults:$('#nvb-adults').value,children:$('#nvb-children').value});
         if(reqId!==quoteSeq)return;
         btn.disabled=false;$('#nvb-quote-lbl').textContent=t.quoteBtn;
-        if(!res.ok){track('direct_booking_quote',{quote_result:'error'});setMsg(res.error||'Error',false);return}
+        if(!res.ok){trackQuote(trigger,{quote_result:'error'});setMsg(res.error||'Error',false);return}
         const q=res.quote;
         if(!q.available){
-          track('direct_booking_quote',{quote_result:'unavailable'});
+          trackQuote(trigger,{quote_result:'unavailable'});
           setMsg(q.message,false);
           renderSuggestions(q.suggestedDates||[]);
           return;
         }
         lastQuote=q;
-        track('direct_booking_quote',{quote_result:'available',nights:q.nights,guests:q.guests});
+        trackQuote(trigger,{quote_result:'available',nights:q.nights,guests:q.guests});
         $('#nvb-v-accom').textContent=yen(q.accommodation);
         $('#nvb-v-extra').textContent=yen(q.extraGuestFee);
         $('#nvb-v-clean').textContent=yen(q.cleaningFee);
@@ -316,11 +321,11 @@
         $('#nvb-per-person').innerHTML=t.perPerson(pp,q.guests,q.nights);
         $('#nvb-days').textContent=q.breakdown.map(d=>d.date+'  '+yen(d.price)+'  '+d.label).join(' ／ ');
         $('#nvb-quote').hidden=false;$('#nvb-guest').hidden=false;
-        setMsg(isAutoOut?t.oneNight(ci,finalOut):'',isAutoOut);
+        setMsg(trigger==='preselect'?t.preselected:(isAutoOut?t.oneNight(ci,finalOut):''),trigger==='preselect'||isAutoOut);
       }catch(e){
         if(reqId!==quoteSeq)return;
         btn.disabled=false;$('#nvb-quote-lbl').textContent=t.quoteBtn;
-        track('direct_booking_quote',{quote_result:'error'});
+        trackQuote(trigger,{quote_result:'error'});
         setMsg(e.message||String(e),false);
       }
     }
@@ -328,10 +333,14 @@
     $('#nvb-cal-body').addEventListener('click',ev=>{
       const cell=ev.target.closest('.nv-cal-day[data-date]');if(!cell)return;
       const date=cell.dataset.date,day=dayMap[date];
-      if(selIn&&isAutoOut&&date>selIn&&nightsFree(selIn,date)){
+      // After an automatic preselect, the visitor's first tap picks a new check-in date (not a check-out)
+      const firstTapAfterPreselect=wasPreselected;wasPreselected=false;
+      if(!firstTapAfterPreselect&&selIn&&isAutoOut&&date>selIn&&nightsFree(selIn,date)){
+        track('direct_booking_date_select',{select_type:'checkout'});
         selOut=date;isAutoOut=false;applySelection();renderMonth();runQuote(true);return;
       }
-      if(!day||day.status!=='available'){setMsg(TEXT[lang].unavailable,false);return}
+      if(!day||day.status!=='available'){track('direct_booking_date_select',{select_type:'unavailable'});setMsg(TEXT[lang].unavailable,false);return}
+      track('direct_booking_date_select',{select_type:'checkin'});
       selIn=date;selOut=nextDay(date);isAutoOut=true;applySelection();renderMonth();runQuote(true);
     });
 
@@ -372,6 +381,24 @@
 
     window.addEventListener('nv11-language-change',applyText);
     applyText();
+
+    // When the form first comes into view, preselect the cheapest upcoming available night and show its quote,
+    // so visitors see a concrete price without having to pick a date first.
+    function preselect(){
+      if(selIn)return;
+      const days=((monthCache[calMonth]||firstMonth).days||[]).filter(d=>d.status==='available'&&Number(d.price)>0);
+      if(!days.length)return;
+      const min=Math.min(...days.map(d=>Number(d.price)));
+      const pick=days.find(d=>Number(d.price)===min)||days[0];
+      selIn=pick.date;selOut=nextDay(pick.date);isAutoOut=true;wasPreselected=true;
+      applySelection();renderMonth();runQuote(true,'preselect');
+    }
+    if('IntersectionObserver' in window){
+      const io=new IntersectionObserver(entries=>{
+        if(entries.some(e=>e.isIntersecting)){io.disconnect();preselect()}
+      },{threshold:0.25});
+      io.observe(host);
+    }
   }
 
   apiGet({action:'init'}).then(res=>{
